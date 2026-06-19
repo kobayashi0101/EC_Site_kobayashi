@@ -31,12 +31,12 @@ namespace EC_Site_kobayashi.Views
                 string sql = @"
                     SELECT
                         c.ProductId,
-                        p.Name,
+                        p.ProductName AS Name,
                         p.Price,
                         c.Quantity,
                         p.Price * c.Quantity AS Subtotal
                     FROM Cart c
-                    JOIN Products p ON c.ProductId = p.Id
+                    JOIN Products p ON c.ProductId = p.ProductId
                     WHERE c.UserId = @UserId
                 ";
 

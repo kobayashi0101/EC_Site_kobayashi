@@ -99,8 +99,13 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Image\スクリーンショット 2026-06-15 130910.png" />
     <Content Include="Views\About.aspx" />
     <Content Include="Views\Admin.aspx" />
+    <Content Include="Views\AdminOrderList.aspx" />
+    <Content Include="Views\AdminProductAdd.aspx" />
+    <Content Include="Views\AdminProductEdit.aspx" />
+    <Content Include="Views\AdminProductList.aspx" />
     <Content Include="Views\Cart.aspx" />
     <Content Include="Views\Checkout.aspx" />
     <Content Include="Views\Complete.aspx" />
@@ -210,6 +215,34 @@
     </Compile>
     <Compile Include="Views\Admin.aspx.designer.cs">
       <DependentUpon>Admin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\AdminOrderList.aspx.cs">
+      <DependentUpon>AdminOrderList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Views\AdminOrderList.aspx.designer.cs">
+      <DependentUpon>AdminOrderList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\AdminProductAdd.aspx.cs">
+      <DependentUpon>AdminProductAdd.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Views\AdminProductAdd.aspx.designer.cs">
+      <DependentUpon>AdminProductAdd.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\AdminProductEdit.aspx.cs">
+      <DependentUpon>AdminProductEdit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Views\AdminProductEdit.aspx.designer.cs">
+      <DependentUpon>AdminProductEdit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Views\AdminProductList.aspx.cs">
+      <DependentUpon>AdminProductList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Views\AdminProductList.aspx.designer.cs">
+      <DependentUpon>AdminProductList.aspx</DependentUpon>
     </Compile>
     <Compile Include="Views\Cart.aspx.cs">
       <DependentUpon>Cart.aspx</DependentUpon>

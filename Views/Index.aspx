@@ -24,6 +24,22 @@
 
         <asp:Label ID="lblMessage" runat="server" ForeColor="Red"></asp:Label>
 
+        <div style="margin-bottom:20px;">
+            商品検索：
+            <asp:TextBox ID="txtSearch" runat="server"></asp:TextBox>
+
+            並び替え：
+            <asp:DropDownList ID="ddlSort" runat="server">
+                <asp:ListItem Value="recommend">おすすめ順</asp:ListItem>
+                <asp:ListItem Value="name">あいうえお順</asp:ListItem>
+                <asp:ListItem Value="priceAsc">価格が安い順</asp:ListItem>
+                <asp:ListItem Value="priceDesc">価格が高い順</asp:ListItem>
+            </asp:DropDownList>
+
+            <asp:Button ID="btnSearch" runat="server" Text="検索" OnClick="btnSearch_Click" />
+            <asp:Button ID="btnClear" runat="server" Text="クリア" OnClick="btnClear_Click" />
+        </div>
+
         <div class="product-container">
             <asp:Repeater ID="rptProducts" runat="server">
                 <ItemTemplate>

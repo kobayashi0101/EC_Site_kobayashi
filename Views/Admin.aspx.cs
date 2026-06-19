@@ -18,7 +18,7 @@ namespace EC_Site_kobayashi.Views
             Session.Clear();
             Session.Abandon();
 
-            Response.Redirect("/Views/Login.aspx");
+            Response.Redirect("/Views/Login.aspx?logout=success");
         }
     }
 }

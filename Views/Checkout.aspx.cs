@@ -18,6 +18,38 @@ namespace EC_Site_kobayashi.Views
             if (!IsPostBack)
             {
                 LoadCheckout();
+                LoadUserInfo();
+            }
+        }
+
+        private void LoadUserInfo()
+        {
+            int userId = (int)Session["UserId"];
+            string connectionString = ConfigurationManager.ConnectionStrings["DB"].ConnectionString;
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string sql = @"
+                    SELECT Username, Email
+                    FROM Users
+                    WHERE UserId = @UserId
+                ";
+
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@UserId", userId);
+
+                    conn.Open();
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            txtCustomerName.Text = reader["Username"].ToString();
+                            txtCustomerEmail.Text = reader["Email"].ToString();
+                        }
+                    }
+                }
             }
         }
 
@@ -31,12 +63,12 @@ namespace EC_Site_kobayashi.Views
                 string sql = @"
                     SELECT
                         c.ProductId,
-                        p.Name,
+                        p.ProductName AS Name,
                         p.Price,
                         c.Quantity,
                         p.Price * c.Quantity AS Subtotal
                     FROM Cart c
-                    JOIN Products p ON c.ProductId = p.Id
+                    JOIN Products p ON c.ProductId = p.ProductId
                     WHERE c.UserId = @UserId
                 ";
 
@@ -75,10 +107,9 @@ namespace EC_Site_kobayashi.Views
         protected void btnPurchase_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtCustomerName.Text) ||
-                string.IsNullOrWhiteSpace(txtCustomerPhone.Text) ||
                 string.IsNullOrWhiteSpace(txtCustomerEmail.Text))
             {
-                lblMessage.Text = "氏名、電話番号、メールアドレスを入力してください。";
+                lblMessage.Text = "氏名、メールアドレスを入力してください。";
                 return;
             }
 
@@ -102,7 +133,6 @@ namespace EC_Site_kobayashi.Views
                     (
                         UserId,
                         CustomerName,
-                        CustomerPhone,
                         CustomerEmail,
                         TotalAmount,
                         OrderDate
@@ -112,7 +142,6 @@ namespace EC_Site_kobayashi.Views
                     (
                         @UserId,
                         @CustomerName,
-                        @CustomerPhone,
                         @CustomerEmail,
                         @TotalAmount,
                         GETDATE()
@@ -125,7 +154,6 @@ namespace EC_Site_kobayashi.Views
                 {
                     insertOrderCmd.Parameters.AddWithValue("@UserId", userId);
                     insertOrderCmd.Parameters.AddWithValue("@CustomerName", txtCustomerName.Text.Trim());
-                    insertOrderCmd.Parameters.AddWithValue("@CustomerPhone", txtCustomerPhone.Text.Trim());
                     insertOrderCmd.Parameters.AddWithValue("@CustomerEmail", txtCustomerEmail.Text.Trim());
                     insertOrderCmd.Parameters.AddWithValue("@TotalAmount", totalAmount);
 
@@ -190,7 +218,7 @@ namespace EC_Site_kobayashi.Views
             string sql = @"
                 SELECT SUM(p.Price * c.Quantity)
                 FROM Cart c
-                JOIN Products p ON c.ProductId = p.Id
+                JOIN Products p ON c.ProductId = p.ProductId
                 WHERE c.UserId = @UserId
             ";
 
@@ -214,12 +242,12 @@ namespace EC_Site_kobayashi.Views
             string sql = @"
                 SELECT
                     c.ProductId,
-                    p.Name,
+                    p.ProductName AS Name,
                     p.Price,
                     c.Quantity,
                     p.Price * c.Quantity AS Subtotal
                 FROM Cart c
-                JOIN Products p ON c.ProductId = p.Id
+                JOIN Products p ON c.ProductId = p.ProductId
                 WHERE c.UserId = @UserId
             ";
 

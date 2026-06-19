@@ -41,17 +41,13 @@
 
         <h3>お客様情報</h3>
 
-        氏名<br />
-        <asp:TextBox ID="txtCustomerName" runat="server"></asp:TextBox>
-        <br /><br />
+       氏名<br />
+           <asp:TextBox ID="txtCustomerName" runat="server"></asp:TextBox>
+           <br /><br />
 
-        電話番号<br />
-        <asp:TextBox ID="txtCustomerPhone" runat="server"></asp:TextBox>
-        <br /><br />
-
-        メールアドレス<br />
-        <asp:TextBox ID="txtCustomerEmail" runat="server"></asp:TextBox>
-        <br /><br />
+       メールアドレス<br />
+                     <asp:TextBox ID="txtCustomerEmail" runat="server"></asp:TextBox>
+             <br /><br />
 
         <asp:Button ID="btnPurchase" runat="server" Text="購入完了" OnClick="btnPurchase_Click" />
 

@@ -49,13 +49,13 @@ namespace EC_Site_kobayashi.Views
             {
                 string sql = @"
                     SELECT
-                        Id,
-                        Name,
+                        ProductId AS Id,
+                        ProductName AS Name,
                         Price,
                         Description,
                         ImageUrl
                     FROM Products
-                    WHERE Id = @Id
+                    WHERE ProductId = @Id
                 ";
 
                 using (SqlCommand cmd = new SqlCommand(sql, conn))
@@ -111,18 +111,8 @@ namespace EC_Site_kobayashi.Views
                     if (count == 0)
                     {
                         string insertSql = @"
-                            INSERT INTO Cart
-                            (
-                                UserId,
-                                ProductId,
-                                Quantity
-                            )
-                            VALUES
-                            (
-                                @UserId,
-                                @ProductId,
-                                1
-                            )
+                            INSERT INTO Cart (UserId, ProductId, Quantity)
+                            VALUES (@UserId, @ProductId, 1)
                         ";
 
                         using (SqlCommand insertCmd = new SqlCommand(insertSql, conn))

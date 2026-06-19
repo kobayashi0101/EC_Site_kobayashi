@@ -9,7 +9,7 @@ namespace EC_Site_kobayashi.Views
         {
             if (Session["UserId"] == null)
             {
-                Response.Redirect("Login.aspx");
+                Response.Redirect("/Views/Login.aspx");
                 return;
             }
 
@@ -40,9 +40,9 @@ namespace EC_Site_kobayashi.Views
             User user = new User
             {
                 UserId = userId,
-                Username = txtUsername.Text,
-                Email = txtEmail.Text,
-                Password = txtPassword.Text
+                Username = txtUsername.Text.Trim(),
+                Email = txtEmail.Text.Trim(),
+                Password = txtPassword.Text.Trim()
             };
 
             User model = new User();
@@ -62,7 +62,7 @@ namespace EC_Site_kobayashi.Views
             Session.Clear();
             Session.Abandon();
 
-            Response.Redirect("Login.aspx");
+            Response.Redirect("/Views/Login.aspx");
         }
     }
 }
